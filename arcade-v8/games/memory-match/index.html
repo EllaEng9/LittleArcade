@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5fc">
+<title>Animal Memory Match | Little Arcade</title>
+<meta name="description" content="Play free Animal Memory Match. Find cute animal pairs, try timed and survival challenges, unlock levels and complete a daily puzzle.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="brand" href="../../index.html" id="homeLink"><span class="brand-mark">✦</span> little<span>arcade</span></a><div class="nav-right"><span class="wallet" title="Shared Arcade coins" title="Virtual coins"><span class="coin">✦</span> <b id="wallet">0</b></span><button class="icon-button" id="soundBtn" aria-label="Toggle sound" aria-pressed="true">♪</button></div></div></header>
+<main class="page">
+  <section class="hero"><div><a class="crumb" href="../../index.html" style="color:var(--purple);letter-spacing:.4px">← All games</a><h1>Animal Memory <em>Match</em></h1><p>Find the matching friends and sharpen your memory.</p></div><div class="hero-art" id="heroArt" aria-hidden="true"></div></section>
+  <div class="layout">
+    <aside class="side modes-panel"><h2>Game modes</h2><div id="modes" class="modes">
+      <button data-mode="classic" class="mode active"><span class="mode-icon purple">◈</span><span><b>Classic</b><small>Play at your own pace</small></span></button>
+      <button data-mode="time" class="mode"><span class="mode-icon orange">◷</span><span><b>Time Attack</b><small>Beat the countdown</small></span></button>
+      <button data-mode="survival" class="mode"><span class="mode-icon rose">♥</span><span><b>Survival</b><small>Watch your hearts</small></span></button>
+      <button data-mode="flash" class="mode"><span class="mode-icon green">✧</span><span><b>Flash Memory</b><small>Memorize, then match</small></span></button>
+      <button data-mode="daily" class="mode"><span class="mode-icon blue">☼</span><span><b>Daily Challenge</b><small>One puzzle per day</small></span></button>
+      <button data-mode="adventure" class="mode"><span class="mode-icon gold">★</span><span><b>Adventure</b><small>Unlock 10 levels</small></span></button>
+    </div><div class="side-note"><b>How to play</b><p>Flip two cards. Match identical animals, remember the rest, and clear the board!</p></div></aside>
+    <section class="game" aria-label="Memory game">
+      <div class="game-top"><div><h2 id="gameTitle">Classic</h2><p id="modeDescription">Take your time and find every pair.</p></div><button id="restartBtn" class="outline" title="Start a new round">↻ Restart</button></div>
+      <div id="difficultyRow" class="difficulty"><label>Difficulty</label><div id="difficulty" class="segmented"></div></div>
+      <div id="levelRow" class="level-row" hidden><label>Adventure levels</label><div id="levels"></div></div>
+      <div class="stats"><div><span id="timeLabel">TIME</span><strong id="time">00:00</strong></div><div><span>MOVES</span><strong id="moves">0</strong></div><div><span>PAIRS</span><strong id="pairs">0/8</strong></div><div><span id="extraLabel">COMBO</span><strong id="extra">0×</strong></div></div>
+      <div class="progress-track" role="progressbar" aria-label="Pairs matched" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><div id="progressFill"></div></div>
+      <div id="boardWrap" class="board-wrap"><div id="board" class="board" aria-label="Animal cards"></div><div id="flashOverlay" class="flash-overlay" hidden><div><span class="big-symbol">✧</span><h3>Ready to memorize?</h3><p id="flashMessage"></p><button id="flashStart" class="primary">Show cards</button></div></div></div>
+      <div class="board-footer"><div id="status" role="status">Choose any card to begin.</div><button id="hintBtn" class="hint">✦ Hint <small id="hintCost">FREE</small></button></div>
+      <div id="result" class="result" hidden role="status"><div id="resultStars" class="result-stars"></div><h2 id="resultTitle"></h2><p id="resultText"></p><div class="result-actions"><button id="againBtn" class="primary">Play again</button><button id="nextBtn" class="primary" hidden>Next level →</button><button id="shareBtn" class="outline">Share results</button></div></div>
+    </section>
+    <aside class="side profile-panel"><h2>Your progress</h2><div class="profile-card"><div class="profile-icon">★</div><div><b id="totalStars">0 stars</b><small>Adventure collection</small></div></div><div class="profile-card"><div class="profile-icon mint">✓</div><div><b id="wins">0 wins</b><small>All game modes</small></div></div><div class="profile-card"><div class="profile-icon peach">↗</div><div><b id="streak">0 days</b><small>Daily streak</small></div></div><hr><h3>Personal best</h3><div id="best" class="best">—</div><small id="bestCaption">Finish a round to set a record.</small><hr><h3>Daily challenge</h3><p id="dailyDate"></p><button id="dailyBtn" class="daily-button">Play today's puzzle →</button><p class="muted">Stars, coins and records are saved on this device.</p></aside>
+  </div>
+  <footer>Little Arcade · Free games for curious minds</footer>
+</main>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="../../shared/storage.js"></script><script src="../../shared/share.js"></script><script src="art.js"></script><script src="game.js"></script>
+</body></html>
