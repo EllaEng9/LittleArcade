@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,re
 root=Path(__file__).resolve().parents[1]
-games={'memory':('memory-match','Animal Memory Match'),'blocks':('block-puzzle','Block Puzzle'),'water':('water-sort','Water Sort'),'words':('word-connect','Word Connect')}
+games={'memory':('memory-match','Animal Memory Match'),'blocks':('block-puzzle','Block Puzzle'),'water':('water-sort','Water Sort'),'words':('word-connect','Word Connect'),'sudoku':('sudoku','Sudoku'),'nonogram':('nonogram','Nonogram'),'merge':('number-merge','Number Merge (2048)'),'mines':('minesweeper','Minesweeper')}
 def inline(path):
     html=path.read_text()
     html=re.sub(r'<link rel="stylesheet" href="([^"]+)">',lambda m:'<style>\n'+(path.parent/m.group(1)).read_text()+'\n</style>',html)
@@ -37,4 +37,4 @@ route();
 </script>
 '''.replace('PAGE_DATA',data)
 home=home.replace('</body>',launcher+'</body>')
-(root.parent/'little-arcade-v8.html').write_text(home)
+(root.parent/'little-arcade-v10.html').write_text(home)
