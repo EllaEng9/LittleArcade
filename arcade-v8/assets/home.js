@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const S=window.ArcadeStorage,$=id=>document.getElementById(id),cards=[...document.querySelectorAll('.game-card')],key='little-arcade-favorites-v1';
-const icons={memory:'🐾',blocks:'▦',water:'◒',words:'Aa',sudoku:'9',nonogram:'▧',merge:'2ⁿ',mines:'⚑',bubbles:'◉',wordsearch:'Aa',solitaire:'♠',pixelart:'✿'};
+const icons={memory:'🐾',blocks:'▦',water:'◒',words:'Aa',sudoku:'9',nonogram:'▧',merge:'2ⁿ',mines:'⚑',bubbles:'◉',wordsearch:'Aa',solitaire:'♠',pixelart:'✿',mathsprint:'×',spelling:'Aa',flags:'⚑',trivia:'?'};
 let filter='all';
 function favorites(){const f=S.get(key,[]);return new Set(Array.isArray(f)?f:[])}
 function metadata(card){const a=card.querySelector('a');return {id:card.dataset.id,url:a.getAttribute('href'),title:a.querySelector('h2').textContent,desc:a.querySelector('p').textContent}}
