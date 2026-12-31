@@ -1,14 +1,15 @@
 (function(){
 'use strict';
 const S=window.ArcadeStorage,$=id=>document.getElementById(id),cards=[...document.querySelectorAll('.game-card')],key='little-arcade-favorites-v1';
-const icons={memory:'🐾',blocks:'▦',water:'◒',words:'Aa',sudoku:'9',nonogram:'▧',merge:'2ⁿ',mines:'⚑',bubbles:'◉',wordsearch:'Aa',solitaire:'♠',pixelart:'✿',mathsprint:'×',spelling:'Aa',flags:'⚑',trivia:'?'};
+const icons={memory:'🐾',blocks:'▦',water:'◒',words:'Aa',sudoku:'9',nonogram:'▧',merge:'2ⁿ',mines:'⚑',bubbles:'◉',wordsearch:'Aa',solitaire:'♠',pixelart:'✿',mathsprint:'×',spelling:'Aa',flags:'⚑',trivia:'?',neonhop:'◇',galaxy:'✦',snake:'●',racing:'▰',fractions:'¾',grammar:'Aa',vocabulary:'Aa',chess:'♟',mahjong:'◇',fruit:'●',tower:'▥',crossword:'Aa'};
+const learning=new Set(['mathsprint','spelling','flags','trivia','fractions','grammar','vocabulary','chess']);
 let filter='all';
 function favorites(){const f=S.get(key,[]);return new Set(Array.isArray(f)?f:[])}
 function metadata(card){const a=card.querySelector('a');return {id:card.dataset.id,url:a.getAttribute('href'),title:a.querySelector('h2').textContent,desc:a.querySelector('p').textContent}}
 const byId=id=>cards.find(c=>c.dataset.id===id);
 function renderCatalog(){
  const f=favorites(),q=$('searchGames').value.trim().toLowerCase();let count=0;
- for(const card of cards){const m=metadata(card),b=card.querySelector('.favorite'),isFav=f.has(m.id);b.textContent=isFav?'♥':'♡';b.setAttribute('aria-pressed',String(isFav));b.setAttribute('aria-label',(isFav?'Remove ':'Save ')+m.title+(isFav?' from favorites':' to favorites'));card.hidden=!(filter==='all'||filter==='favorites'&&isFav||card.dataset.category===filter)||!q.split(/\s+/).every(word=>card.dataset.search.includes(word));if(!card.hidden)count++}
+ for(const card of cards){const m=metadata(card),b=card.querySelector('.favorite'),isFav=f.has(m.id);b.textContent=isFav?'♥':'♡';b.setAttribute('aria-pressed',String(isFav));b.setAttribute('aria-label',(isFav?'Remove ':'Save ')+m.title+(isFav?' from favorites':' to favorites'));card.hidden=!(filter==='all'||filter==='favorites'&&isFav||card.dataset.category===filter||filter==='learning'&&learning.has(m.id))||!q.split(/\s+/).every(word=>card.dataset.search.includes(word));if(!card.hidden)count++}
  document.querySelectorAll('.filter').forEach(b=>{const active=b.dataset.filter===filter;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
  $('gameCount').textContent=count+' '+(count===1?'game':'games');$('emptyState').hidden=count!==0;$('emptyTitle').textContent=filter==='favorites'&&!q?'No favorites yet':'No games found';$('emptyText').textContent=filter==='favorites'&&!q?'Tap the heart on any game to save it here.':'Try a different search or category.';
 }
