@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://littlearcade.online/sitemap.xml

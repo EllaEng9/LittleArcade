@@ -1,12 +1,17 @@
 """Create one self-contained offline arcade, isolating each game in an iframe."""
 from pathlib import Path
-import json,re
+import json,re,base64,mimetypes
 root=Path(__file__).resolve().parents[1]
-games={'memory':('memory-match','Animal Memory Match'),'blocks':('block-puzzle','Block Puzzle'),'water':('water-sort','Water Sort'),'words':('word-connect','Word Connect'),'sudoku':('sudoku','Sudoku'),'nonogram':('nonogram','Nonogram'),'merge':('number-merge','Number Merge (2048)'),'mines':('minesweeper','Minesweeper')}
+games={'memory':('memory-match','Animal Memory Match'),'blocks':('block-puzzle','Block Puzzle'),'water':('water-sort','Water Sort'),'words':('word-connect','Word Connect'),'sudoku':('sudoku','Sudoku'),'nonogram':('nonogram','Nonogram'),'merge':('number-merge','Number Merge (2048)'),'mines':('minesweeper','Minesweeper'),'bubbles':('bubble-shooter','Bubble Shooter'),'wordsearch':('word-search','Word Search'),'solitaire':('solitaire','Solitaire'),'pixelart':('pixel-art','Color by Number')}
 def inline(path):
     html=path.read_text()
     html=re.sub(r'<link rel="stylesheet" href="([^"]+)">',lambda m:'<style>\n'+(path.parent/m.group(1)).read_text()+'\n</style>',html)
     html=re.sub(r'<script src="([^"]+)"></script>',lambda m:'<script>\n'+(path.parent/m.group(1)).read_text()+'\n</script>',html)
+    def embed(m):
+        f=path.parent/m.group(2)
+        mime=mimetypes.guess_type(f.name)[0] or 'application/octet-stream'
+        return m.group(1)+'data:'+mime+';base64,'+base64.b64encode(f.read_bytes()).decode()+'"'
+    html=re.sub(r'((?:src|href)=")((?:[.][.]/)*assets/[^"]+\.(?:png|ico))"',embed,html)
     return html
 def inline_game(name):
     html=inline(root/'games'/name/'index.html')
@@ -37,4 +42,4 @@ route();
 </script>
 '''.replace('PAGE_DATA',data)
 home=home.replace('</body>',launcher+'</body>')
-(root.parent/'little-arcade-v10.html').write_text(home)
+(root.parent/'little-arcade-v13.html').write_text(home)
