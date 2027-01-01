@@ -41,12 +41,13 @@ for(let n=2;n<=60;n++){let seconds=n*60;push('Numbers & logic',n<=10?'kids':'jun
 for(let n=2;n<=40;n++){let val=n*25;push('Numbers & logic',n<=10?'teen':'adult','What is 25% of '+n*100+'?',val,[val+25,val-25,val+50],n*100+' ÷ 4 = '+val+'.');}
 const uniq=[...new Map(B.map(q=>[q.prompt.toLowerCase(),q])).values()];
 window.TriviaV15=uniq;
+const practice=[...new Map([...uniq,...window.TriviaPracticeV27].map(q=>[q.prompt.toLowerCase(),q])).values()];
 const modes={daily:{name:'Daily Trivia',short:'10 shared questions',desc:'A fresh, balanced mixed quiz every UTC day.',icon:'☼',color:'orange'},mixed:{name:'Practice Quiz',short:'Choose a level and topic',desc:'Practice general knowledge at your preferred level. Short topic banks include nearby levels.',icon:'✦',color:'purple'},review:{name:'Mistake Review',short:'Retry missed questions',desc:'Practice your saved misses, or a fresh quiz if none are saved.',icon:'↻',color:'green'}};
 function bank(m,cfg,seed){if(m==='daily'){const s={rng:E.hash(seed)};return E.shuffle(s,categories).slice(0,10).map(c=>{let pool=uniq.filter(q=>q.category===c);return pool[E.integer(s,0,pool.length-1)]})}
- let pool=cfg.category==='all'?uniq:uniq.filter(q=>q.category===cfg.category);
- if(cfg.level!=='all'){const exact=pool.filter(q=>q.level===cfg.level);if(exact.length>=10)return exact;const s={rng:E.hash(seed+'-nearby')};return [...exact,...E.shuffle(s,pool.filter(q=>q.level!==cfg.level)).slice(0,Math.max(0,10-exact.length))]}
+ let pool=cfg.category==='all'?practice:practice.filter(q=>q.category===cfg.category);
+ if(cfg.level!=='all'){const exact=pool.filter(q=>q.level===cfg.level);const need=[10,20,30].includes(Number(cfg.roundLength))?Number(cfg.roundLength):10;if(exact.length>=need)return exact;const s={rng:E.hash(seed+'-nearby')};return [...exact,...E.shuffle(s,pool.filter(q=>q.level!==cfg.level)).slice(0,Math.max(0,need-exact.length))]}
  // For general mixed practice, sample a balanced bank from all categories.
- if(cfg.category==='all'){const s={rng:E.hash(seed)};return E.shuffle(s,categories).flatMap(c=>E.shuffle(s,uniq.filter(q=>q.category===c)).slice(0,5))}
+ if(cfg.category==='all'){const s={rng:E.hash(seed)};return E.shuffle(s,categories).flatMap(c=>E.shuffle(s,practice.filter(q=>q.category===c)).slice(0,5))}
  return pool
 }
 window.EducationQuiz.mount({id:'trivia',title:'Daily Trivia',type:'multiple',defaultMode:'daily',modes,bank,review:true,defaults:{level:'all',category:'all'},settings:{level:{label:'Difficulty',values:levels},category:{label:'Topic',values:{all:'All topics',...Object.fromEntries(categories.map(c=>[c,c]))}}}})
