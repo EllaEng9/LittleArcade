@@ -21,3 +21,12 @@
 .chain-notice{padding:8px 12px;margin:8px 0 3px;border-radius:10px;background:#e3f3eb;color:#33795c;font-weight:800;font-size:12px;text-align:center}.chain-notice.chain-win{background:#fff0cf;color:#936e25;animation:chain-pop .25s ease-out}@keyframes chain-pop{0%{transform:scale(.94)}100%{transform:scale(1)}}
 .cell.fall-settle{animation:block-settle .25s ease-out}@keyframes block-settle{from{transform:translateY(-7px);opacity:.65}to{transform:translateY(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){.cell.fall-settle,.chain-notice{animation:none}}
+
+/* V23: beveled tiles, warm sunset palette and non-interactive clear effects. */
+.board{position:relative;background:linear-gradient(145deg,#f2edf9,#e7e2f0);box-shadow:inset 0 2px 8px #60518824,0 8px 16px #64538a15}
+.cell.filled,.tile{background:linear-gradient(145deg,#ffffff44,transparent 48%,#00000016),var(--tile);box-shadow:inset 0 2px 1px #ffffff70,inset 0 -3px 0 #00000017,0 1px 2px #58467d20}
+.sunset-mode .c1{--tile:#ed9b8a;--tile-border:#ffbbb0}.sunset-mode .c2{--tile:#f4bb67;--tile-border:#ffdda8}.sunset-mode .c3{--tile:#b497de;--tile-border:#d7c7f6}.sunset-mode .c4{--tile:#70bba8;--tile-border:#b1e6ca}.sunset-mode .c5{--tile:#7ca6dc;--tile-border:#bdd7f7}.sunset-mode .c6{--tile:#d981b3;--tile-border:#f0b1d6}.theme-sample.sunset{background:linear-gradient(135deg,#ed9b8a 34%,#f4bb67 34% 67%,#b497de 67%)}
+.themes{display:flex;flex-wrap:wrap;max-width:none}.themes button{flex:1;min-width:62px}
+.block-spark{position:absolute;z-index:5;width:13px;height:13px;border-radius:4px;background:var(--tile,#b7a0ed);box-shadow:0 0 8px #fff;pointer-events:none;animation:block-spark .48s ease-out both}
+@keyframes block-spark{0%{opacity:1;transform:translate(-50%,-50%) scale(1.1) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2) rotate(140deg)}}
+@media(prefers-reduced-motion:reduce){.block-spark{display:none}.cell,.chain-notice{animation:none!important;transition:none!important}}

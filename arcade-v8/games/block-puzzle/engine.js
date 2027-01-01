@@ -11,7 +11,7 @@
   [[0,0],[0,1],[0,2],[1,0],[1,1],[1,2]],[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]],
   [[0,0],[0,1],[0,2],[0,3],[0,4]],[[0,0],[1,0],[2,0],[3,0],[4,0]]
  ];
- const LEVELS=[{goal:100,preset:0},{goal:180,preset:0},{goal:250,preset:1},{goal:350,preset:2},{goal:450,preset:3},{goal:550,preset:4},{goal:650,preset:5},{goal:800,preset:6},{goal:950,preset:7},{goal:1100,preset:8}];
+ const LEVELS=[{goal:100,preset:0},{goal:180,preset:0},{goal:250,preset:1},{goal:350,preset:2},{goal:450,preset:3},{goal:550,preset:4},{goal:650,preset:5},{goal:800,preset:6},{goal:950,preset:7},{goal:1100,preset:8},...Array.from({length:10},(_,i)=>({goal:1150+i*75,preset:Math.min(8,4+Math.floor(i/2))}))];
  const clone=o=>JSON.parse(JSON.stringify(o));
  function hash(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
  function random(s){s.seed=(s.seed+0x6D2B79F5)>>>0;let t=s.seed;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296}
@@ -27,10 +27,10 @@
  function anyMove(s){const limit=s.rotations===-1?3:Math.min(3,Math.max(0,s.rotations||0));return s.tray.some(p=>{if(!p)return false;let q=p;for(let turn=0;turn<=limit;turn++){if(hasPlacement(s.board,q))return true;q=rotated(q)}return false})}
  function rotate(s,index){if(!canRotate(s,index))return false;s.tray[index]=rotated(s.tray[index]);if(s.rotations>0)s.rotations--;if(!anyMove(s))s.status='lost';return true}
  function create({seed=Date.now(),mode='classic',level=1}={}){
-  const s={seed:hash(seed),mode,level,board:makeBoard(),tray:[],score:0,combo:0,maxCombo:0,lines:0,placed:0,status:'play',rotations:['relaxed','gravity','cascade','time'].includes(mode)||(mode==='adventure'&&level<=3)?-1:mode==='adventure'?3:0,goal:mode==='adventure'?LEVELS[level-1].goal:null};
+  const s={seed:hash(seed),mode,level,board:makeBoard(),tray:[],score:0,combo:0,maxCombo:0,lines:0,placed:0,status:'play',rotations:['relaxed','gravity','cascade','time'].includes(mode)||(mode==='adventure'&&level<=3)?-1:mode==='adventure'?(level>10?6:3):0,goal:mode==='adventure'?LEVELS[level-1].goal:null};
   // Sparse fixed starting tiles in adventure, avoiding already full lines.
   const count=mode==='adventure'?LEVELS[level-1].preset:0;
-  const positions=[[1,1],[6,6],[1,6],[6,1],[3,3],[4,4],[2,5],[5,2]];
+  const positions=level<=10?[[1,1],[6,6],[1,6],[6,1],[3,3],[4,4],[2,5],[5,2]]:level%2?[[1,2],[6,5],[1,5],[6,2],[3,1],[4,6],[2,4],[5,3]]:[[0,3],[7,4],[2,1],[5,6],[3,5],[4,2],[1,6],[6,1]];
   for(let i=0;i<count;i++){const [r,c]=positions[i];s.board[r][c]=7}
   refill(s);return s;
  }

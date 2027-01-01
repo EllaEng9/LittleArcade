@@ -9,11 +9,11 @@ function complete(t){return t.length===CAP&&t.every(c=>c===t[0])}
 function solved(b){return b.every(t=>!t.length||complete(t))}
 function amount(b,a,z){if(a===z||!b[a]?.length||!b[z]||b[z].length>=CAP)return 0;const from=b[a],to=b[z];if(to.length&&to[to.length-1]!==from[from.length-1])return 0;return Math.min(run(from),CAP-to.length)}
 function pour(b,a,z){const count=amount(b,a,z);if(!count)return null;const next=copy(b);next[z].push(...next[a].splice(-count));return {board:next,count,color:next[z][next[z].length-1]}}
-function difficulty(level){return Math.min(5,Math.max(1,Math.ceil(level/20)))}
-const COLORS=[4,5,6,8,10],SCRAMBLE=[14,22,30,42,58];
+function difficulty(level){return level>100?6:Math.min(5,Math.max(1,Math.ceil(level/20)))}
+const COLORS=[4,5,6,8,10,10],SCRAMBLE=[14,22,30,42,58,82];
 // Reverse only moves whose exact forward inverse is legal. This construction certifies a solution.
 function generate(seed,tier=1){
- tier=Math.max(1,Math.min(5,tier));const n=COLORS[tier-1],steps=SCRAMBLE[tier-1],rand=rng(seed);
+ tier=Math.max(1,Math.min(6,tier));const n=COLORS[tier-1],steps=SCRAMBLE[tier-1],rand=rng(seed);
  let best=null;
  for(let attempt=0;attempt<16;attempt++){
   let b=Array.from({length:n},(_,i)=>Array(CAP).fill(i+1)).concat([[],[]]),path=[],visited=new Set([key(b)]);
