@@ -1,0 +1,23 @@
+.v20-play{background:#f6f4fc;border:1px solid #e3deef;border-radius:18px;padding:12px;margin:14px 0;min-width:0}
+.v20-tools{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:12px}
+.v20-tools button,.v20-tools select{min-height:40px}
+.v20-grid{display:grid;gap:5px;max-width:440px;margin:auto}
+.jewels{grid-template-columns:repeat(7,minmax(0,1fr));background:#292b4e;padding:8px;border-radius:12px}
+.v20-tile{padding:0;aspect-ratio:1;min-width:0;font-size:clamp(15px,3vw,28px);font-weight:800;line-height:1;border:0;border-radius:7px;touch-action:manipulation}
+.jewel{background:var(--jewel);color:#fff;box-shadow:inset 0 -4px 0 #0003,inset 0 3px 0 #fff4;text-shadow:0 1px 2px #0004}
+.picked,.hinted{outline:3px solid #ffce54!important;outline-offset:-3px;filter:brightness(1.12)}
+.number-pairs{grid-template-columns:repeat(8,minmax(0,1fr));background:#e9e3f2;padding:7px;border-radius:12px}
+.number{background:white;color:#53427c;box-shadow:0 2px 0 #d0c4df}.number:disabled{background:#e9e3f2;box-shadow:none}
+.parking-board{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));aspect-ratio:1;max-width:400px;margin:auto;gap:4px;padding:7px;background:#394956;border-radius:12px}
+.parking-cell{background:#4f626b;border-radius:4px}.parking-car{display:grid;place-items:center;z-index:1;min-width:0;padding:0;border:2px solid #fff6;background:var(--car);border-radius:9px;color:#fff;font-weight:900;box-shadow:inset 0 -6px 0 #0003;grid-auto-flow:row;touch-action:manipulation;font-size:clamp(12px,2vw,20px)}
+.parking-car.target{background:#e96242}.parking-exit{position:absolute;right:-8px;top:39%;color:#ffd458;font-weight:900;z-index:2}
+.free-board{background:#28634e;border-radius:11px;padding:8px;color:#303b3d;min-width:0}
+.free-top,.free-cols{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}.free-top{margin-bottom:13px}.free-stack{display:flex;flex-direction:column;min-width:0}
+.free-card{width:100%;min-height:45px;aspect-ratio:.76;background:#fffcf2;color:#213b3e;border:1px solid #d4d2bf;border-radius:5px;display:flex;align-items:flex-start;justify-content:center;padding:4px 0;font-size:clamp(9px,1.6vw,20px);font-weight:800}
+.free-stack .free-card:not(:first-child){margin-top:-29px}.free-card:disabled{opacity:1;color:#213b3e}.free-card.red,.free-card.red:disabled{color:#c73649}.free-card.foundation{background:#d5ead9}
+.guess-board{max-width:420px;margin:auto}.guess-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:5px auto;max-width:310px}.guess-cell{aspect-ratio:1.15;display:grid;place-items:center;border:2px solid #d5cce7;border-radius:11px;background:white;font-size:clamp(18px,4vw,30px);font-weight:900;color:#52416e}
+.exact{background:#2f916e!important;color:#fff!important;border-color:#2f916e!important}.near{background:#e1a446!important;color:#211b15!important;border-color:#e1a446!important}.absent{background:#777e94!important;color:#fff!important;border-color:#777e94!important}
+.guess-cell.exact:after,.guess-cell.near:after,.guess-cell.absent:after{font-size:10px;line-height:1;content:'●';margin-top:-6px}.guess-cell.near:after{content:'◐'}.guess-cell.absent:after{content:'○'}
+.guess-form{display:flex;gap:8px;margin:12px 0}.guess-form input{min-width:0;flex:1;padding:10px;border:1px solid #c6bddd;border-radius:8px;font:inherit;text-transform:uppercase}.guess-legend{font-size:12px}.guess-used{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}.guess-used span{background:#e6e0f0;color:#42345e;border-radius:5px;min-width:22px;padding:4px;text-align:center;font-weight:800}
+.golf-canvas{width:100%;height:auto;border:4px solid #386c59;border-radius:12px;touch-action:manipulation;cursor:crosshair;max-width:500px;display:block;margin:auto}.golf-slider{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:700}.golf-slider input{width:100px}
+@media(max-width:480px){.v20-play{padding:7px}.v20-grid{gap:3px}.free-card{min-height:38px}.free-stack .free-card:not(:first-child){margin-top:-22px}.free-board{padding:4px}.v20-tools .tool{font-size:12px}}

@@ -1,0 +1,8 @@
+.arcade3d-page .scene{border-color:#283850;background:#1e3449}
+.arcade3d-page .real-overlay{background:linear-gradient(145deg,#142a3d85,#142337de);backdrop-filter:blur(1px)}
+.arcade3d-page .real-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.arcade3d-page .real-controls #jump{min-width:0;width:100%;font-size:14px;background:#246d90;box-shadow:0 4px 0 #16475f}
+.arcade3d-page #dpad:has(button[data-direction="up"][hidden]){display:grid;grid-template-columns:repeat(2,minmax(44px,1fr));gap:6px}
+.arcade3d-page #dpad button{min-height:48px;background:#e4f1f8;color:#225b84}
+.arcade3d-page .game{min-width:0}.arcade3d-page canvas{aspect-ratio:720/460}
+@media(max-width:400px){.arcade3d-page .real-controls #jump{font-size:12px}.arcade3d-page .real-controls{grid-template-columns:1fr 1fr}}

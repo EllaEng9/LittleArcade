@@ -104,3 +104,9 @@ The V19 deployment ZIP intentionally contains the folder named arcade-v8, matchi
 
 ## Structure
 Each game has its own directory under games/ and independent logic. Shared storage, styles and helper functions are under shared/. Add a game directory and homepage link for future expansion. `python3 tools/build_arcade_preview.py` regenerates the combined offline HTML next to the project folder. Memory Match and Block Puzzle details are in MEMORY-MATCH.md and BLOCK-PUZZLE.md.
+
+## V20
+34 games. See V20-UPDATE.md for the six additions, GitHub update workflow, Search Console and optional Vercel analytics setup. Analytics is disabled by default.
+
+## V21
+36 games. Adds 3D Rolling Ball and 3D Car Racing using an original dependency-free perspective renderer. See V21-UPDATE.md for controls, tests and deployment.

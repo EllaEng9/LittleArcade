@@ -1,0 +1,11 @@
+# Little Arcade V21 — 36 games
+
+Exactly two new games are added: **3D Rolling Ball** and **3D Car Racing**. The existing 34 game URLs, IDs, progress keys, assets and features remain intact; Spider Solitaire and billiards are not included. A dedicated 3D Games filter and 37-URL sitemap are added. New game-specific meta descriptions, tips and related links are included.
+
+- 3D Rolling Ball: lane steering, physically simulated jumping, blocking obstacles, gaps, token collection, shields, and three lives. Twelve campaign levels, Endless, Daily, three visual environments (Cloud Coast, Amber Canyon, Midnight Circuit) and five unlockable colors.
+- 3D Car Racing: arcade time-trial highway game with moving traffic, lane switching, boost, collectible tokens, shields, three lives and a countdown; twelve levels, Endless and Daily, same three themes and five colors. It is not an opponent race or a realistic driving simulator.
+- Both have keyboard, tap, swipe and on-screen controls, pause/resume, local storage, shared virtual coins, stars, daily rewards and shareable results. Use P/Esc to pause, left/right or A/D to steer, space/up to jump or boost.
+- A dependency-free original XYZ projection renderer draws low-poly 3D geometry on Canvas 2D using a perspective camera, lit faces and depth sorting. It is not a WebGL game or a third-party model/asset bundle. The simplified collision and motion physics are designed for casual play.
+- Automated tests: 192 seeded campaign completions with full lives, deterministic generation, jump, gaps, collision, shields, boost, actual controller in a simulated DOM, pause/resume/restart, unlock, shared wallet, daily rewards and result sharing. Rendered and visually inspected actual scene images via Canvas, not a live Chrome or phone. Test on real devices before publishing; mobile frame rate and gameplay balance are not yet verified.
+- The V20-to-V21 patch ZIP is for an existing V20 deployment. Unzip and upload the contained arcade-v8 folder to the root of your GitHub repository, merging existing files. Do not upload the ZIP itself. Full deployment and full source ZIPs remain available.
+- Analytics remains disabled by default. No hosting, DNS, deployment, payment, ad or tracking changes were made.
