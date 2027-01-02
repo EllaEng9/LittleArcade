@@ -66,6 +66,10 @@ const fixed=[
 for(const a of fixed)gr(...a);
 // Advanced original sentence templates, with explicit formal cues.
 for(const s of subjects){gr(5,'Verbs & agreement','It is essential that '+s+' ___ present. (Formal subjunctive)','be','being','been','will being','After essential that, the formal mandative subjunctive uses the bare verb.');gr(5,'Tenses','By tomorrow, '+s+' ___ the task.','will have finished','will finishing','has finish','had finishing','Future perfect marks completion before a future time.')}
+const comparisons=[['small','smaller','smallest'],['tall','taller','tallest'],['bright','brighter','brightest'],['cold','colder','coldest'],['fast','faster','fastest'],['large','larger','largest'],['nice','nicer','nicest'],['wide','wider','widest'],['heavy','heavier','heaviest'],['happy','happier','happiest'],['easy','easier','easiest'],['busy','busier','busiest']];
+for(const [base,comp,sup] of comparisons){gr(2,'Comparatives & superlatives','Choose the comparative form of '+base+'.',comp,base,sup,'most '+base,'Use the comparative form for comparing two things.');gr(2,'Comparatives & superlatives','Choose the superlative form of '+base+'.',sup,base,comp,'more '+base,'Use the superlative form to identify the highest degree.')}
+const passive=[['painted','the fence'],['washed','the car'],['fixed','the bicycle'],['opened','the door'],['cleaned','the room'],['delivered','the parcel'],['printed','the report'],['closed','the gate']];
+for(const [verb,obj] of passive){gr(3,'Active & passive voice','Choose the passive sentence: The workers '+verb+' '+obj+'.',obj[0].toUpperCase()+obj.slice(1)+' was '+verb+' by the workers.','The workers were '+verb+' '+obj+'.',obj[0].toUpperCase()+obj.slice(1)+' '+verb+' the workers.','The workers '+verb+' '+obj+'.','In passive voice, the object becomes the subject and uses was + past participle.')}
 const vocabRaw=`
 1|happy|glad|sad|Feeling pleasure or joy
 1|large|big|small|Taking up much space
@@ -168,6 +172,40 @@ const vocabRaw=`
 5|rectify|correct|worsen|To put something right
 5|scrupulous|conscientious|careless|Careful to act accurately and ethically
 `.trim().split('\n').map(x=>x.split('|'));
+// Additional vocabulary across five learning bands.
+const extraVocab=`
+1|tiny|small|huge|Very small in size
+1|brave|courageous|fearful|Ready to face danger
+1|gentle|mild|harsh|Showing a light or careful touch
+1|fresh|new|stale|Recently made or gathered
+1|wide|broad|narrow|Having a large distance from side to side
+1|simple|easy|complex|Not difficult to understand
+2|ancient|old|modern|From the distant past
+2|repair|mend|damage|To restore something broken
+2|gather|collect|scatter|To bring things together
+2|generous|giving|selfish|Willing to share with others
+2|swift|rapid|slow|Moving very quickly
+2|fragile|delicate|durable|Easily broken
+3|accurate|precise|inaccurate|Correct and free from error
+3|reluctant|hesitant|eager|Unwilling or unsure about doing something
+3|scarce|rare|abundant|Available in small quantities
+3|expand|enlarge|shrink|To increase in size
+3|genuine|authentic|fake|Real rather than an imitation
+3|transparent|clear|opaque|Allowing light to pass through
+4|coherent|logical|incoherent|Clear and consistently organized
+4|provisional|temporary|permanent|Arranged for the time being
+4|resilient|adaptable|vulnerable|Able to recover after difficulty
+4|meticulous|careful|careless|Paying close attention to detail
+4|ambiguous|unclear|explicit|Having more than one possible interpretation
+4|prudent|sensible|reckless|Showing good judgment about risks
+5|ubiquitous|widespread|rare|Present in many places
+5|concise|brief|verbose|Expressing meaning in few words
+5|tenacious|persistent|yielding|Holding firmly to a goal
+5|impartial|unbiased|biased|Not favoring one side unfairly
+5|plausible|believable|implausible|Appearing reasonable or possible
+5|lucid|clear|obscure|Easy to understand
+`.trim().split('\n').map(x=>x.split('|'));
+vocabRaw.push(...extraVocab);
 const vocab=[];for(const [l,w,s,a,d] of vocabRaw){const peers=vocabRaw.filter(r=>r[0]===l&&r[1]!==w),rng={rng:E.hash(w)},other=E.shuffle(rng,peers);const distract=(answer,idx)=>alternatives(answer,other.map(r=>r[idx]).filter(v=>v!==s&&v!==a&&v!==w));vocab.push(question(l,'Synonyms','Which word is closest in meaning to “'+w+'”?',s,distract(s,2),w+' and '+s+' have similar meanings. '+d+'.'));vocab.push(question(l,'Antonyms','Which word is closest to the opposite of “'+w+'”?',a,distract(a,3),a+' contrasts with '+w+'. '+d+'.'));vocab.push(question(l,'Definitions','Which definition best matches “'+w+'”?',d,distract(d,4),w+': '+d+'.'))}
 function bankFor(all,mode,cfg,seed){let pool=all.filter(q=>(cfg.level==='all'||q.level===cfg.level)&&(cfg.topic==='all'||q.category===cfg.topic));if(mode==='daily'){const rs={rng:E.hash(seed)},groups=[...new Set(all.map(q=>q.level))];return groups.flatMap(l=>E.shuffle(rs,all.filter(q=>q.level===l)).slice(0,Math.ceil(10/groups.length)))}if(!pool.length)pool=all.filter(q=>cfg.level==='all'||q.level===cfg.level);return pool.length?pool:all}
 const fractions=fBank(),topics=a=>({all:'All topics',...Object.fromEntries([...new Set(a.map(q=>q.category))].map(x=>[x,x]))});

@@ -1,0 +1,20 @@
+const assert=require('node:assert/strict'),fs=require('fs'),path=require('path'),vm=require('vm'),{createCanvas}=require('@napi-rs/canvas');
+function harness(id,stored=new Map()){
+ const base=path.resolve(__dirname,'..'),html=fs.readFileSync(path.join(base,'games',id,'index.html'),'utf8'),els={},frames=new Map(),events={},docEvents={};let time=0,handle=0,share;
+ class El{constructor(tag='div'){this.tagName=tag.toUpperCase();this.children=[];this.options=[];this.value='';this.hidden=false;this.disabled=false;this.textContent='';this.style={};this.attrs={};this.dataset={};this.handlers={}}
+ setAttribute(k,v){this.attrs[k]=v}replaceChildren(...args){this.children=args;this.options=args}remove(){this.removed=true}focus(){}addEventListener(k,f){this.handlers[k]=f}setPointerCapture(){}click(){if(!this.disabled)this.onclick?.()} }
+ for(const [,tag,id] of html.matchAll(/<([\w-]+)[^>]*?\bid="([^"]+)"/g))els[id]=new El(tag);
+ els.mode.value='campaign';els.stage.value='1';els.skin.options=[new El(),new El(),new El()];const gc=createCanvas(800,450).getContext('2d');els.field.getContext=()=>gc;
+ const controls=[...html.matchAll(/data-control="([^"]+)"/g)].map(([,key])=>{let e=new El('button');e.dataset.control=key;return e});
+ const doc={body:{dataset:{game:id}},getElementById:id=>els[id],createElement:t=>new El(t),querySelectorAll:()=>controls,addEventListener:(k,v)=>docEvents[k]=v,hidden:false};
+ const ctx={document:doc,console,Date,performance:{now:()=>time},requestAnimationFrame:f=>{frames.set(++handle,f);return handle},cancelAnimationFrame:n=>frames.delete(n),localStorage:{getItem:k=>stored.get(k)??null,setItem:(k,v)=>stored.set(k,v),removeItem:k=>stored.delete(k)},addEventListener:(k,v)=>events[k]=v};ctx.window=ctx;vm.createContext(ctx);
+ for(const f of ['storage.js','v28-engine.js','v28-art.js','v28-game.js'])vm.runInContext(fs.readFileSync(path.join(base,'shared',f),'utf8'),ctx);ctx.ArcadeShare={show:(...args)=>share=args};
+ function advance(ms){let end=time+ms;while(time<end){time+=Math.min(1000/60,end-time);for(const [n,f] of [...frames]){frames.delete(n);f(time)}}}
+ function key(k,down=true){events[down?'keydown':'keyup']({key:k,target:{tagName:'CANVAS'},preventDefault(){}})}
+ return {els,stored,ctx,advance,key,share:()=>share,session:()=>ctx.ArcadeStorage.loadSession(id),frameCount:()=>frames.size,hide:()=>{doc.hidden=true;docEvents.visibilitychange()}}
+}
+for(const id of ['island-dash','stunt-truck','fox-adventure','basketball-challenge']){
+ let h=harness(id);h.els.start.click();assert.equal(h.frameCount(),1);h.key('ArrowRight');h.key(' ');h.advance(2200);h.key('ArrowRight',false);h.key(' ',false);h.els.pause.click();assert.equal(h.frameCount(),0);assert.ok(h.session());let progress=h.session().state.elapsed;
+ h=harness(id,h.stored);assert.equal(h.els.overlayTitle.textContent,'Welcome back');h.els.start.click();h.advance(500);h.hide();assert.ok(h.session().state.elapsed>progress);h.els.restart.click();assert.equal(h.frameCount(),1);h.els.restart.click();assert.equal(h.frameCount(),1);h.advance(200);h.els.pause.click();assert.ok(h.session().state.elapsed<.4);h.els.mode.value='daily';h.els.mode.onchange();h.els.start.click();h.advance(250);h.els.pause.click();assert.equal(h.session().state.mode,'daily');console.log('PASS',id,'pause/reload/restart/daily session');
+}
+let h=harness('basketball-challenge');h.els.start.click();for(let i=0;i<3;i++){h.key(' ');h.key(' ',false);h.advance(2500)}assert.equal(h.els.result.hidden,false);assert.ok(h.els.resultText.textContent.includes('3 baskets'));assert.equal(h.ctx.ArcadeStorage.wallet(),30);assert.equal(h.ctx.ArcadeStorage.get('little-arcade-v28-basketball-challenge',{}).unlocked,2);h.els.share.click();assert.equal(h.share()[0],'Basketball Challenge');h.els.again.click();for(let i=0;i<3;i++){h.key(' ');h.key(' ',false);h.advance(2500)}assert.equal(h.ctx.ArcadeStorage.wallet(),30);assert.equal(h.session(),null);console.log('PASS basketball level unlock, stars, shared wallet, share and no duplicate first-win reward');

@@ -3,11 +3,21 @@ const E=g.EducationEngine,I=E.integer;
 const levels=['Kindergarten','Grade 1','Grade 2','Grade 3','Grade 4','Grade 5','Grade 6','Grade 7','Grade 8','Expert'];
 const topics=[
 ['count','compare','add','subtract'],['add','subtract','compare'],['add','subtract','compare'],['multiply','divide','add','subtract'],['multiply','divide','add','subtract','fractions'],['decimals','fractions','multiply','divide'],['percent','negative','ratio','decimals','fractions'],['algebra','powers','negative','percent','ratio'],['algebra','powers','roots','percent','ratio'],['add','subtract','multiply','divide','percent','algebra','roots','decimals','powers']];
-const names={mixed:'Mixed practice',count:'Counting',compare:'Compare numbers',add:'Addition',subtract:'Subtraction',multiply:'Multiplication',divide:'Division',fractions:'Fractions',decimals:'Decimals',percent:'Percentages',negative:'Negative numbers',ratio:'Ratios',algebra:'Algebra',powers:'Exponents',roots:'Square roots'};
+for(const [l,extra] of [[0,['pattern']],[1,['pattern','time']],[2,['pattern','place','time','money']],[3,['place','time','money','perimeter']],[4,['place','money','perimeter','area']],[5,['area','volume','money']],[6,['area','volume','order']],[7,['area','order']],[8,['order','geometry']],[9,['order','geometry','volume']]])topics[l].push(...extra);
+const names={pattern:'Number patterns',place:'Place value',time:'Elapsed time',money:'Money (cents)',perimeter:'Perimeter',area:'Area',volume:'Volume',order:'Order of operations',geometry:'Angles',mixed:'Mixed practice',count:'Counting',compare:'Compare numbers',add:'Addition',subtract:'Subtraction',multiply:'Multiplication',divide:'Division',fractions:'Fractions',decimals:'Decimals',percent:'Percentages',negative:'Negative numbers',ratio:'Ratios',algebra:'Algebra',powers:'Exponents',roots:'Square roots'};
 function generate(s){
 let l=s.level,t=s.operation==='mixed'?topics[l][I(s,0,topics[l].length-1)]:s.operation,a,b,answer,prompt,explanation;
 const cap=[10,20,100,100,1000,1000,1000,1000,1000,10000][l],factor=[5,5,10,10,20,30,40,40,50,99][l];
 switch(t){
+case 'pattern': a=I(s,0,l<=1?8:40);b=I(s,1,l<=1?3:10);prompt=a+', '+(a+b)+', '+(a+2*b)+', ?';answer=a+3*b;explanation='Add '+b+' each time: '+answer+'.';break;
+case 'place': a=I(s,1,9);b=I(s,0,9);{let c=I(s,0,9);prompt='Value of the hundreds digit in '+(a*100+b*10+c)+'?';answer=a*100;explanation='The first digit is in the hundreds place: '+answer+'.';}break;
+case 'time': a=I(s,1,5);b=I(s,1,11)*5;prompt='Minutes in '+a+' hour'+(a===1?'':'s')+' and '+b+' minutes?';answer=60*a+b;explanation=a+' × 60 + '+b+' = '+answer+' minutes.';break;
+case 'money': a=I(s,1,9)*25;b=I(s,1,9)*10;prompt='Add '+a+' cents and '+b+' cents.';answer=a+b;explanation='Add the cents: '+answer+'.';break;
+case 'perimeter': a=I(s,2,15);b=I(s,2,15);prompt='Rectangle '+a+' cm by '+b+' cm. Perimeter in cm?';answer=2*(a+b);explanation='2 × ('+a+' + '+b+') = '+answer+'.';break;
+case 'area': a=I(s,2,20);b=I(s,2,20);prompt='Rectangle '+a+' cm by '+b+' cm. Area in cm²?';answer=a*b;explanation='Length × width = '+answer+'.';break;
+case 'volume': a=I(s,2,12);b=I(s,2,12);{const c=I(s,2,12);prompt='Box '+a+' × '+b+' × '+c+' cm. Volume in cm³?';answer=a*b*c;explanation='Length × width × height = '+answer+'.';}break;
+case 'order': a=I(s,2,15);b=I(s,2,12);{const c=I(s,2,12);prompt=a+' + '+b+' × '+c+' = ?';answer=a+b*c;explanation='Multiply first, then add: '+answer+'.';}break;
+case 'geometry': a=I(s,20,75);b=I(s,20,75);prompt='Triangle angles '+a+'° and '+b+'°. Third angle in degrees?';answer=180-a-b;explanation='Triangle angles sum to 180°: '+answer+'°.';break;
 case 'count': a=I(s,1,10);prompt='Count: '+Array(a).fill('●').join(' ');answer=a;explanation='There are '+a+' dots.';break;
 case 'compare': a=I(s,0,cap);b=I(s,0,cap);prompt=a+' ? '+b;answer=a>b?'>':a<b?'<':'=';explanation=a+' '+answer+' '+b;break;
 case 'add': a=I(s,0,cap);b=I(s,0,l<=2?cap-a:cap);answer=a+b;prompt=a+' + '+b+' = ?';break;

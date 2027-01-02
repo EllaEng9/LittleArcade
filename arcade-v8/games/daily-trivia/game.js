@@ -43,7 +43,7 @@ const uniq=[...new Map(B.map(q=>[q.prompt.toLowerCase(),q])).values()];
 window.TriviaV15=uniq;
 const practice=[...new Map([...uniq,...window.TriviaPracticeV27].map(q=>[q.prompt.toLowerCase(),q])).values()];
 const modes={daily:{name:'Daily Trivia',short:'10 shared questions',desc:'A fresh, balanced mixed quiz every UTC day.',icon:'☼',color:'orange'},mixed:{name:'Practice Quiz',short:'Choose a level and topic',desc:'Practice general knowledge at your preferred level. Short topic banks include nearby levels.',icon:'✦',color:'purple'},review:{name:'Mistake Review',short:'Retry missed questions',desc:'Practice your saved misses, or a fresh quiz if none are saved.',icon:'↻',color:'green'}};
-function bank(m,cfg,seed){if(m==='daily'){const s={rng:E.hash(seed)};return E.shuffle(s,categories).slice(0,10).map(c=>{let pool=uniq.filter(q=>q.category===c);return pool[E.integer(s,0,pool.length-1)]})}
+function bank(m,cfg,seed){if(m==='daily'){const s={rng:E.hash(seed)};return E.shuffle(s,categories).slice(0,10).map(c=>{let pool=practice.filter(q=>q.category===c);return pool[E.integer(s,0,pool.length-1)]})}
  let pool=cfg.category==='all'?practice:practice.filter(q=>q.category===cfg.category);
  if(cfg.level!=='all'){const exact=pool.filter(q=>q.level===cfg.level);const need=[10,20,30].includes(Number(cfg.roundLength))?Number(cfg.roundLength):10;if(exact.length>=need)return exact;const s={rng:E.hash(seed+'-nearby')};return [...exact,...E.shuffle(s,pool.filter(q=>q.level!==cfg.level)).slice(0,Math.max(0,need-exact.length))]}
  // For general mixed practice, sample a balanced bank from all categories.

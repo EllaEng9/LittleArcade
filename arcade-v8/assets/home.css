@@ -9,3 +9,53 @@
 .mathsprint-cover{background:linear-gradient(135deg,#d5e9f8,#d4f0de)}.spelling-cover{background:linear-gradient(135deg,#e9d8f3,#fbe5d1)}.flags-cover{background:linear-gradient(135deg,#d6eadc,#dfe6fb)}.trivia-cover{background:linear-gradient(135deg,#f4e3c9,#e5dafa)}.edu-art{display:grid;grid-template-columns:repeat(2,1fr);width:122px;gap:6px;transform:rotate(-7deg);padding:7px;background:#ffffffb0;box-shadow:0 7px 18px #5a489d24;border-radius:15px}.edu-art i{display:grid;place-items:center;background:#fffafd;color:#6552ab;height:48px;font-size:27px;font-weight:850;font-style:normal;border-radius:9px;box-shadow:0 2px 3px #583f8a18}.edu-art i:nth-child(2){background:#d8efdc;color:#448666}.edu-art i:nth-child(3){background:#f7e7bd;color:#b28a40}.edu-art i:nth-child(4){background:#ddd2f7;color:#785dbb}.flags-art{transform:rotate(6deg)}.flags-art i{font-size:27px}.spelling-art i:first-child{font-size:24px}.trivia-art i:first-child{background:#a992e0;color:#fff}@media(max-width:760px){.edu-art{width:94px;gap:4px;padding:5px}.edu-art i{height:35px;font-size:20px}.flags-art i{font-size:20px}.spelling-art i:first-child{font-size:18px}}
 
 .flags-art i img{width:86%;max-width:100%;height:86%;object-fit:contain;transform:none;border:0;border-radius:0;box-shadow:none}
+
+/* V28.1: artwork only. Card geometry, grid, navigation, text and actions are unchanged. */
+.game-card .cover{isolation:isolate}
+.game-card .cover::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background-image:var(--premium-cover,none);background-position:center;background-repeat:no-repeat;background-size:cover}
+.game-card .cover-3d-label{z-index:3}
+.game-card[data-id="memory"]{--premium-cover:url("game-covers/memory.webp")}
+.game-card[data-id="blocks"]{--premium-cover:url("game-covers/blocks.webp")}
+.game-card[data-id="water"]{--premium-cover:url("game-covers/water.webp")}
+.game-card[data-id="words"]{--premium-cover:url("game-covers/words.webp")}
+.game-card[data-id="sudoku"]{--premium-cover:url("game-covers/sudoku.webp")}
+.game-card[data-id="nonogram"]{--premium-cover:url("game-covers/nonogram.webp")}
+.game-card[data-id="merge"]{--premium-cover:url("game-covers/merge.webp")}
+.game-card[data-id="mines"]{--premium-cover:url("game-covers/mines.webp")}
+.game-card[data-id="bubbles"]{--premium-cover:url("game-covers/bubbles.webp")}
+.game-card[data-id="wordsearch"]{--premium-cover:url("game-covers/wordsearch.webp")}
+.game-card[data-id="solitaire"]{--premium-cover:url("game-covers/solitaire.webp")}
+.game-card[data-id="pixelart"]{--premium-cover:url("game-covers/pixelart.webp")}
+.game-card[data-id="mathsprint"]{--premium-cover:url("game-covers/mathsprint.webp")}
+.game-card[data-id="spelling"]{--premium-cover:url("game-covers/spelling.webp")}
+.game-card[data-id="flags"]{--premium-cover:url("game-covers/flags.webp")}
+.game-card[data-id="trivia"]{--premium-cover:url("game-covers/trivia.webp")}
+.game-card[data-id="neonhop"]{--premium-cover:url("game-covers/neonhop.webp")}
+.game-card[data-id="galaxy"]{--premium-cover:url("game-covers/galaxy.webp")}
+.game-card[data-id="snake"]{--premium-cover:url("game-covers/snake.webp")}
+.game-card[data-id="racing"]{--premium-cover:url("game-covers/racing.webp")}
+.game-card[data-id="fractions"]{--premium-cover:url("game-covers/fractions.webp")}
+.game-card[data-id="grammar"]{--premium-cover:url("game-covers/grammar.webp")}
+.game-card[data-id="vocabulary"]{--premium-cover:url("game-covers/vocabulary.webp")}
+.game-card[data-id="chess"]{--premium-cover:url("game-covers/chess.webp")}
+.game-card[data-id="mahjong"]{--premium-cover:url("game-covers/mahjong.webp")}
+.game-card[data-id="fruit"]{--premium-cover:url("game-covers/fruit.webp")}
+.game-card[data-id="tower"]{--premium-cover:url("game-covers/tower.webp")}
+.game-card[data-id="crossword"]{--premium-cover:url("game-covers/crossword.webp")}
+.game-card[data-id="match3"]{--premium-cover:url("game-covers/match3.webp")}
+.game-card[data-id="parking"]{--premium-cover:url("game-covers/parking.webp")}
+.game-card[data-id="freecell"]{--premium-cover:url("game-covers/freecell.webp")}
+.game-card[data-id="wordguess"]{--premium-cover:url("game-covers/wordguess.webp")}
+.game-card[data-id="numbermatch"]{--premium-cover:url("game-covers/numbermatch.webp")}
+.game-card[data-id="minigolf"]{--premium-cover:url("game-covers/minigolf.webp")}
+.game-card[data-id="rolling3d"]{--premium-cover:url("game-covers/rolling3d.webp")}
+.game-card[data-id="racing3d"]{--premium-cover:url("game-covers/racing3d.webp")}
+.game-card[data-id="island-dash"]{--premium-cover:url("game-covers/island-dash.webp")}
+.game-card[data-id="stunt-truck"]{--premium-cover:url("game-covers/stunt-truck.webp")}
+.game-card[data-id="fox-adventure"]{--premium-cover:url("game-covers/fox-adventure.webp")}
+.game-card[data-id="basketball-challenge"]{--premium-cover:url("game-covers/basketball-challenge.webp")}
+
+.game-card[data-id="little-cafe-tycoon"]{--premium-cover:url("game-covers/little-cafe-tycoon.webp")}
+.game-card[data-id="happy-fishing"]{--premium-cover:url("game-covers/happy-fishing.webp")}
+.game-card[data-id="fashion-studio"]{--premium-cover:url("game-covers/fashion-studio.webp")}
+.game-card[data-id="my-little-pet"]{--premium-cover:url("game-covers/my-little-pet.webp")}

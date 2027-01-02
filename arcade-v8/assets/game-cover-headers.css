@@ -1,0 +1,70 @@
+/* Little Arcade V28.2 design trial.
+   Only these three opt-in headers use this stylesheet.
+   Retain the existing pastel page, panels, control styles and game boards. */
+.page .la-game-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(14px, 3vw, 36px);
+}
+.la-game-hero > .la-game-hero-copy {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.la-game-hero .crumb {
+  display: inline-block;
+  color: var(--purple);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .1px;
+  text-decoration: none;
+}
+.la-game-hero .crumb:hover { text-decoration: underline; }
+.la-game-hero h1 {
+  margin: 8px 0 6px;
+  color: #37324e;
+  font-size: clamp(29px, 4vw, 48px);
+  font-weight: 850;
+  line-height: 1.09;
+  letter-spacing: -.045em;
+}
+.la-game-hero h1 em { color: var(--purple); font-style: normal; }
+.la-game-hero .la-game-hero-copy p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.la-game-hero .la-game-cover {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(136px, 17vw, 212px);
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 19px;
+  border: 4px solid #fff;
+  box-shadow: 0 6px 20px #51417c19;
+  background: #eae6f1;
+}
+/* Old decorative art is retained for compatibility with the existing game
+   initialization; hidden from the header only. */
+.la-game-hero #heroArt,
+.la-game-hero .water-hero { display: none !important; }
+@media (max-width: 650px) {
+  .page .la-game-hero { gap: 12px; padding: 5px 3px 15px; }
+  .la-game-hero h1 {
+    font-size: clamp(24px, 6vw, 32px);
+    margin: 7px 0 5px;
+    letter-spacing: -.035em;
+  }
+  .la-game-hero .la-game-hero-copy p { font-size: 12px; }
+  .la-game-hero .la-game-cover {
+    width: clamp(79px, 24vw, 122px);
+    border-width: 3px;
+    border-radius: 13px;
+  }
+}
+@media (max-width: 340px) {
+  .page .la-game-hero { gap: 8px; }
+  .la-game-hero h1 { font-size: 22px; }
+  .la-game-hero .la-game-cover { width: 72px; }
+}

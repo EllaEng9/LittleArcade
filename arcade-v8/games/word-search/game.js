@@ -8,7 +8,9 @@ function select(a,i,j){if(a.blocked)return;const word=E.select(a.data,i,j);start
 function tap(a,i){if(a.blocked)return;if(start===null){start=i;preview=[i];if(!a.round.started)a.commit('',true);else a.update();a.status('Select the last letter of the word.')}else if(start===i){start=null;preview=[];a.update()}else select(a,start,i)}
 function hint(a){if(a.blocked||a.round.mode==='daily')return;const w=a.data.words.find(w=>!a.data.found[w.word]);if(!w||a.data.hints>0&&S.wallet()<5)return;if(a.data.hints>0)S.changeCoins(-5);a.data.hints++;hintIndex=w.path[0];a.commit('Hint: look at the glowing first letter.');}
 const C={id:'wordsearch',title:'Word Search',defaultMode:'easy',modes,
- create:(m,seed)=>{const mode=modes[m];let theme=m==='daily'?themes[Math.floor(Date.now()/86400000)%6]:(S.get('little-arcade-wordsearch-theme','animals'));if(!themes.includes(theme))theme='animals';return E.create(mode.n,mode.count,theme,seed,mode.d)},
+ onPreset(p){if(p.mode!=='daily')S.set('little-arcade-wordsearch-theme',p.config.theme)},
+ preset(params){const mode=params.get('mode'),theme=params.get('theme');if(!modes[mode]||!themes.includes(theme))return null;return {mode,config:{theme}}}, 
+ create:(m,seed,extra)=>{const mode=modes[m];let theme=m==='daily'?themes[Math.floor(Date.now()/86400000)%themes.length]:(extra?.theme||S.get('little-arcade-wordsearch-theme','animals'));if(!themes.includes(theme))theme='animals';return E.create(mode.n,mode.count,theme,seed,mode.d)},
  valid:r=>{const s=r.data,m=modes[r.mode];return s?.n===m.n&&s.status==='playing'&&Array.isArray(s.board)&&s.board.length===s.n*s.n&&Array.isArray(s.words)&&s.words.length>0&&s.found&&themes.includes(s.theme)&&!r.pending},
  startText:()=> 'Drag along a word, or tap its first and last letters.',
  summary:r=>found(r.data)+' / '+r.data.words.length+' words',

@@ -13,7 +13,7 @@ function wallet(){let w=get(walletKey,null);if(!w||w.version!==1){const balance=
 function changeCoins(delta){const current=wallet(),next=Math.max(0,current+Math.trunc(Number(delta)||0));set(walletKey,{version:1,balance:next});return next}
 // Accessors keep every game on the same balance. Legacy coins are migrated once.
 function bindWallet(profile){wallet();Object.defineProperty(profile,'coins',{configurable:true,enumerable:false,get:wallet,set(value){changeCoins(Number(value)-wallet())}});return profile}
-function touch(id){const list=get(recentKey,[]),now=Date.now();set(recentKey,[{id,at:now},...(Array.isArray(list)?list:[]).filter(x=>x.id!==id)].slice(0,36))}
+function touch(id){const list=get(recentKey,[]),now=Date.now();set(recentKey,[{id,at:now},...(Array.isArray(list)?list:[]).filter(x=>x.id!==id)].slice(0,48))}
 const sessionKey=id=>'little-arcade-session-v1-'+id;
 function loadSession(id){const value=get(sessionKey(id),null);if(!value||value.version!==1||!value.state)return null;if(value.state.mode==='daily'&&value.state.day!==new Date().toISOString().slice(0,10)){clearSession(id);return null}return value}
 function saveSession(id,state,summary){const old=get(sessionKey(id),null),serialized=JSON.stringify(state);if(old&&JSON.stringify(old.state)===serialized&&old.summary===summary)return available();return set(sessionKey(id),{version:1,state,summary,updatedAt:Date.now()})}
